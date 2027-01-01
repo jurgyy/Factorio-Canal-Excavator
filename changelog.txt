@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.14.7
+Date: 2027-01-01
+  Locale:
+    - Made error/diagnostics messages translatable and implemented Russian locale for them (Thanks derneder!)
+---------------------------------------------------------------------------------------------------
 Version: 1.14.6
 Date: 2026-09-24
   Bugfixes:
