@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.15.0
+Date: 2027-01-01
+  Features:
+    - Excavators now have increased range and number of module slots with increased quality. If quality is enabled reduced the base number of module slots to 3.
+---------------------------------------------------------------------------------------------------
 Version: 1.14.7
 Date: 2027-01-01
   Locale:
