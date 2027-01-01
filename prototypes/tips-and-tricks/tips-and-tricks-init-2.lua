@@ -51,8 +51,12 @@ local function set_tiles(water_tile, surfaceName)
   end
 end
 
+local excavator_prototype = prototypes.entity["canex-excavator"]
+if not excavator_prototype then
+  error("Could not find prototype for canex-excavator")
+end
 
-local burner_prototype = prototypes.entity["canex-excavator"].burner_prototype
+local burner_prototype = excavator_prototype.burner_prototype
 function get_first_fuel()
   if burner_prototype then
     for _, prototype in pairs(prototypes.item) do
@@ -83,7 +87,7 @@ if fuel_prototype then
   slot = slot + 1
 end
 
-player.set_quick_bar_slot(1, slot, "speed-module")
+player.set_quick_bar_slot(1, slot, "speed-module-2")
 surface.create_entities_from_blueprint_string
 {
   string = bp,
@@ -156,13 +160,13 @@ local story_table =
         player.insert({name="canex-digable", count=70})
         player.insert({name="canex-excavator", count=6})
         player.insert({name="steel-chest", count=6})
-        player.insert({name="speed-module", count=20})
+        player.insert({name="speed-module-2", count=4 * (excavator_prototype.module_inventory_size or 0)})
       end
     },
     { condition = story_elapsed_check(1.5) },
     {
       condition = function()
-        local target = game.simulation.get_widget_position({type = "quickbar-slot", filter = {name = "speed-module", quality = "normal"}})
+        local target = game.simulation.get_widget_position({type = "quickbar-slot", filter = {name = "speed-module-2", quality = "normal"}})
         ---@cast target -?
         return game.simulation.move_cursor({position = target})
       end

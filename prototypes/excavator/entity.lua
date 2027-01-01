@@ -14,6 +14,10 @@ circuit_connector_definitions["canex-excavator"] = circuit_connector_definitions
     }
 )
 
+local mods_slots = 5
+if mods["quality"] then mods_slots = 3 end
+
+---@type data.MiningDrillPrototype
 local entity = {
     type = "mining-drill",
     name = "canex-excavator",
@@ -38,7 +42,6 @@ local entity = {
 
     damaged_trigger_effect = hit_effects.entity(),
     input_fluid_box = nil,
-    
     working_sound =
     {
       sound =
@@ -71,7 +74,10 @@ local entity = {
     resource_searching_radius = 2.49,
     vector_to_place_result = {0, -5.9},
     allowed_effects = {"consumption", "speed", "pollution"},
-    module_slots = 5,
+    module_slots = mods_slots,
+    quality_affects_mining_radius = true,
+    quality_affects_module_slots = true,
+
     icons_positioning =
     {{
         inventory_index = defines.inventory.mining_drill_modules,
