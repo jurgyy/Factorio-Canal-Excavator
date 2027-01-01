@@ -11,7 +11,7 @@ local ore_manager = {}
 local function get_resource_entity_name(surface)
   local name = surfaces_manager.resource_names[surface.name]
   if not prototypes.entity[name] then
-    game.print("Error: No resource entity defined for surface '" .. surface.name .. "'. Please notify the mod creator of this surface that their canex-config mod-data object should be added before the data-final-fixes stage.")
+    game.print({"canal-excavator-messages.missing-resource-config", surface.name})
     return nil
   end
   return name
@@ -66,7 +66,7 @@ function ore_manager.insert_stored_ore_amount(surface, position, amount)
   end
 
   if storage.remaining_ore[surface.index][x][y] ~= nil then
-    game.print("Overwriting existing value. This shouldn't be happening. Please submit a bug report on the Canal Excavator Github page and try to explain what you did.")
+    game.print({"canal-excavator-messages.config-overwrite"})
   end
 
   storage.remaining_ore[surface.index][x][y] = amount
@@ -95,7 +95,7 @@ function ore_manager.create_ore(surface, position)
   local resource = surface.create_entity{name=name, position=position, force=game.forces.player}
 
   if not resource or not resource.valid then
-    game.print("Canal Excavator: Unable to create resource. Please notify the mod creator when this happens")
+    game.print({"canal-excavator-messages.resource-creation-failed"})
     return
   end
 
